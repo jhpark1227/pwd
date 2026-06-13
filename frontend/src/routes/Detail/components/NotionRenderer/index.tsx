@@ -1,0 +1,64 @@
+// react-notion-x core styles — must be imported before any other CSS
+import 'react-notion-x/src/styles.css'
+import 'prismjs/themes/prism-tomorrow.css'
+import 'katex/dist/katex.min.css'
+
+import type { ExtendedRecordMap } from 'notion-types'
+import { NotionRenderer as _NotionRenderer } from 'react-notion-x'
+import { Code } from 'react-notion-x/build/third-party/code'
+import { Collection } from 'react-notion-x/build/third-party/collection'
+import { Equation } from 'react-notion-x/build/third-party/equation'
+import { Modal } from 'react-notion-x/build/third-party/modal'
+import type { FC } from 'react'
+import styled from 'styled-components'
+import useScheme from 'src/hooks/useScheme'
+
+const mapPageUrl = (id: string) => {
+  return 'https://www.notion.so/' + id.replace(/-/g, '')
+}
+
+type Props = {
+  recordMap: ExtendedRecordMap
+  rootPageId: string
+}
+
+const NotionRenderer: FC<Props> = ({ recordMap, rootPageId }) => {
+  const [scheme] = useScheme()
+  return (
+    <StyledWrapper>
+      <_NotionRenderer
+        darkMode={scheme === 'dark'}
+        recordMap={recordMap}
+        rootPageId={rootPageId}
+        components={{
+          Code,
+          Collection,
+          Equation,
+          Modal,
+        }}
+        mapPageUrl={mapPageUrl}
+      />
+    </StyledWrapper>
+  )
+}
+
+export default NotionRenderer
+
+const StyledWrapper = styled.div`
+  .notion-collection-page-properties {
+    display: none !important;
+  }
+  .notion-page {
+    padding: 0;
+  }
+  .notion-list {
+    width: 100%;
+  }
+  .notion-hr {
+    display: block;
+    height: 1px;
+    background-color: ${({ theme }) => theme.colors.gray7};
+    border: none;
+    margin: 6px 0;
+  }
+`
