@@ -10,7 +10,7 @@ const PageDetail: React.FC = () => {
 
   return (
     <StyledWrapper>
-      <NotionRenderer recordMap={data.recordMap} />
+      <NotionRenderer recordMap={data.recordMap} rootPageId={data.id} />
     </StyledWrapper>
   )
 }
