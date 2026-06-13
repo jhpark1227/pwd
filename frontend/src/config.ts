@@ -15,7 +15,7 @@ export const CONFIG = {
   blog: {
     title: "Junhyeok's Blog",
     description: 'welcome to blog!',
-    scheme: 'dark' as const,
+    scheme: 'light' as const,
   },
   link: 'https://blog.example.com',
   since: 2024,
