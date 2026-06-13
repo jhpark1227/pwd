@@ -22,10 +22,7 @@ export const useScheme = (): [SchemeType, (s: SchemeType) => void] => {
 const getInitialScheme = (): SchemeType => {
   const saved = localStorage.getItem('scheme') as SchemeType | null
   if (saved === 'light' || saved === 'dark') return saved
-  if (CONFIG.blog.scheme === 'dark' || CONFIG.blog.scheme === 'light') {
-    return CONFIG.blog.scheme
-  }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return CONFIG.blog.scheme
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
