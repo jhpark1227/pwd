@@ -8,10 +8,17 @@ import { NotionRenderer as _NotionRenderer } from 'react-notion-x'
 import { Code } from 'react-notion-x/build/third-party/code'
 import { Collection } from 'react-notion-x/build/third-party/collection'
 import { Equation } from 'react-notion-x/build/third-party/equation'
-import { Modal } from 'react-notion-x/build/third-party/modal'
+import Modal from 'react-modal'
 import type { FC } from 'react'
 import styled from 'styled-components'
 import useScheme from 'src/hooks/useScheme'
+
+// react-notion-x's third-party Modal calls Modal.setAppElement('.notion-frame')
+// at import time, but that element doesn't exist yet and throws. Bind react-modal
+// to the app root instead, which always exists.
+if (typeof window !== 'undefined') {
+  Modal.setAppElement('#root')
+}
 
 const mapPageUrl = (id: string) => {
   return 'https://www.notion.so/' + id.replace(/-/g, '')
