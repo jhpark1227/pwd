@@ -1,21 +1,22 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import PostCard from './PostCard'
 import usePostsQuery from 'src/hooks/usePostsQuery'
 import { useSearchParams } from 'react-router-dom'
 import styled from 'styled-components'
 
 const PostList: React.FC = () => {
-  const [searchParams] = useSearchParams()
-  const [currentPage, setCurrentPage] = useState(0)
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const categoryId = searchParams.get('category') ?? undefined
   const tagId = searchParams.get('tag') ?? undefined
   const order = searchParams.get('order') ?? 'desc'
   const direction = order === 'asc' ? 'ASC' : 'DESC'
 
-  useEffect(() => {
-    setCurrentPage(0)
-  }, [categoryId, tagId, direction])
+  // The URL uses 1-based page numbers (matching what the user sees), while the
+  // query API is 0-based, so we convert between them here.
+  const parsedPage = Number(searchParams.get('page'))
+  const currentPage =
+    Number.isInteger(parsedPage) && parsedPage > 1 ? parsedPage - 1 : 0
 
   const { data, totalPages, isLoading } = usePostsQuery({
     categoryId,
@@ -31,7 +32,15 @@ const PostList: React.FC = () => {
   }
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page)
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev)
+      if (page <= 0) {
+        next.delete('page')
+      } else {
+        next.set('page', String(page + 1))
+      }
+      return next
+    })
     scrollToSearch()
   }
 
