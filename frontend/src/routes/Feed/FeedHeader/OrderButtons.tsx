@@ -12,6 +12,7 @@ const OrderButtons: React.FC = () => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev)
       next.set('order', value)
+      next.delete('page')
       return next
     })
   }
