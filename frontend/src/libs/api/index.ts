@@ -6,10 +6,10 @@ export async function apiFetch<T>(path: string): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export type SpringPage<T> = {
+export type PageResponse<T> = {
   content: T[]
-  totalPages: number
-  totalElements: number
-  number: number
+  page: number
   size: number
+  totalElements: number
+  totalPages: number
 }
