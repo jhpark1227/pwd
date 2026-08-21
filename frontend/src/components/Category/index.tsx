@@ -1,19 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import React from 'react'
-import { COLOR_SET } from './constants'
+import { getColorClassByName } from './getColorClassByName'
 import styled from 'styled-components'
 import { colors } from 'src/styles'
-
-export const getColorClassByName = (name: string): string => {
-  try {
-    let sum = 0
-    name.split('').forEach((alphabet) => (sum = sum + alphabet.charCodeAt(0)))
-    const colorKey = sum.toString(16)?.[sum.toString(16).length - 1].toUpperCase()
-    return COLOR_SET[colorKey]
-  } catch {
-    return COLOR_SET['0']
-  }
-}
 
 type Props = {
   children: string

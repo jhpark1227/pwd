@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import React from 'react'
 import { Emoji } from 'src/components/Emoji'
 
-interface Props extends React.InputHTMLAttributes<HTMLInputElement> {}
+type Props = React.InputHTMLAttributes<HTMLInputElement>
 
 const SearchInput: React.FC<Props> = ({ ...props }) => {
   return (

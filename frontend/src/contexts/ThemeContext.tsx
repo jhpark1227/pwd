@@ -1,23 +1,9 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { useState } from 'react'
 import { ThemeProvider as StyledThemeProvider } from 'styled-components'
 import type { SchemeType } from 'src/types'
 import { createTheme } from 'src/styles/theme'
 import { CONFIG } from 'src/config'
-
-type ThemeContextValue = {
-  scheme: SchemeType
-  setScheme: (scheme: SchemeType) => void
-}
-
-const ThemeContext = createContext<ThemeContextValue>({
-  scheme: 'dark',
-  setScheme: () => {},
-})
-
-export const useScheme = (): [SchemeType, (s: SchemeType) => void] => {
-  const { scheme, setScheme } = useContext(ThemeContext)
-  return [scheme, setScheme]
-}
+import { ThemeContext } from './themeContextValue'
 
 const getInitialScheme = (): SchemeType => {
   const saved = localStorage.getItem('scheme') as SchemeType | null
