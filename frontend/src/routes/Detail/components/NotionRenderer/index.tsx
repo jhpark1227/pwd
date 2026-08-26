@@ -52,6 +52,9 @@ const NotionRenderer: FC<Props> = ({ recordMap, rootPageId }) => {
 export default NotionRenderer
 
 const StyledWrapper = styled.div`
+  /* :root의 720px 고정폭을 덮어써 본문이 부모 컬럼 폭을 따라가게 한다 */
+  --notion-max-width: 50rem;
+
   .notion-collection-page-properties {
     display: none !important;
   }
@@ -60,6 +63,9 @@ const StyledWrapper = styled.div`
   }
   .notion-list {
     width: 100%;
+  }
+  .notion-quote {
+    font-size: inherit;
   }
   .notion-hr {
     display: block;

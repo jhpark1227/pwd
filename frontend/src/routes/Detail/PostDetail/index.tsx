@@ -4,13 +4,13 @@ import Footer from './PostFooter'
 import Category from 'src/components/Category'
 import styled from 'styled-components'
 import NotionRenderer from '../components/NotionRenderer'
-import usePostQuery from 'src/hooks/usePostQuery'
+import type { PostDetail as PostDetailType } from 'src/types'
 
-const PostDetail: React.FC = () => {
-  const data = usePostQuery()
+type Props = {
+  data: PostDetailType
+}
 
-  if (!data) return null
-
+const PostDetail: React.FC<Props> = ({ data }) => {
   const category = (data.category && data.category?.[0]) || undefined
 
   return (
@@ -41,15 +41,15 @@ const StyledWrapper = styled.div`
   padding-top: 3rem;
   padding-bottom: 3rem;
   border-radius: 1.5rem;
-  max-width: 56rem;
+  max-width: 64rem;
   background-color: ${({ theme }) =>
-    theme.scheme === 'light' ? 'white' : theme.colors.gray4};
+    theme.scheme === 'light' ? 'white' : '#191919'};
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
   margin: 0 auto;
 
   > article {
     margin: 0 auto;
-    max-width: 42rem;
+    max-width: 50rem;
   }
 `

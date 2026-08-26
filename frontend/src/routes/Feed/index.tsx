@@ -10,17 +10,21 @@ import ServiceCard from './ServiceCard'
 import ContactCard from './ContactCard'
 import PostList from './PostList'
 import PinnedPosts from './PostList/PinnedPosts'
+import { useTagsQuery } from 'src/hooks/useTagsQuery'
 
 const HEADER_HEIGHT = 73
 
 const Feed: React.FC = () => {
   const [q, setQ] = useState('')
+  // TagList renders twice (desktop sidebar / mobile row) with only CSS hiding
+  // one of them, so the tags are fetched here once and shared by both.
+  const { data: tags } = useTagsQuery()
 
   return (
     <StyledWrapper>
       <div className="lt">
         <div className="inner">
-          <TagList />
+          <TagList tags={tags} />
         </div>
       </div>
       <div className="mid">
@@ -29,7 +33,7 @@ const Feed: React.FC = () => {
         <div id="feed-search-anchor" />
         <SearchInput value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="tags">
-          <TagList />
+          <TagList tags={tags} />
         </div>
         <FeedHeader />
         <PostList />

@@ -12,8 +12,8 @@ const Detail: React.FC = () => {
 
   return (
     <StyledWrapper data-type={data.type[0]}>
-      {data.type[0] === 'Page' && <PageDetail />}
-      {data.type[0] !== 'Page' && <PostDetail />}
+      {data.type[0] === 'Page' && <PageDetail data={data} />}
+      {data.type[0] !== 'Page' && <PostDetail data={data} />}
     </StyledWrapper>
   )
 }

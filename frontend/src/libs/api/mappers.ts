@@ -8,6 +8,7 @@ export type PostResponse = {
   category: { notionOptionId: string; name: string; color: string } | null
   tags: { notionOptionId: string; name: string; color: string }[]
   pinned: boolean
+  viewCount: number
 }
 
 export function mapPostResponse(post: PostResponse): TPost {
@@ -23,5 +24,6 @@ export function mapPostResponse(post: PostResponse): TPost {
     type: ['Post'],
     status: ['Public'],
     fullWidth: false,
+    viewCount: post.viewCount,
   }
 }
