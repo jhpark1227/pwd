@@ -4,6 +4,7 @@ import { formatDate } from 'src/libs/utils'
 import Tag from 'src/components/Tag'
 import type { TPost } from 'src/types'
 import Category from 'src/components/Category'
+import ViewCount from 'src/components/ViewCount'
 import styled from 'styled-components'
 
 type Props = {
@@ -38,13 +39,19 @@ const PostCard: React.FC<Props> = ({ data }) => {
           <header className="top">
             <h2>{data.title}</h2>
           </header>
-          <div className="date">
-            <div className="content">
+          <div className="meta">
+            <div className="date">
               {formatDate(
                 data?.date?.start_date || data.createdTime,
                 CONFIG.lang
               )}
             </div>
+            {data.viewCount !== undefined && (
+              <>
+                <span className="hr" />
+                <ViewCount count={data.viewCount} />
+              </>
+            )}
           </div>
           <div className="summary">
             <p>{data.summary}</p>
@@ -140,16 +147,21 @@ const StyledWrapper = styled(Link)`
         }
       }
 
-      > .date {
+      > .meta {
         display: flex;
         margin-bottom: 1rem;
         gap: 0.5rem;
         align-items: center;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: ${({ theme }) => theme.colors.gray10};
 
-        .content {
-          font-size: 0.875rem;
-          line-height: 1.25rem;
-          color: ${({ theme }) => theme.colors.gray10};
+        .hr {
+          margin-top: 0.25rem;
+          margin-bottom: 0.25rem;
+          align-self: stretch;
+          width: 1px;
+          background-color: ${({ theme }) => theme.colors.gray8};
         }
       }
 

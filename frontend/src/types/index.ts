@@ -24,6 +24,7 @@ export type TPost = {
   createdTime: string
   fullWidth: boolean
   thumbnail?: string
+  viewCount?: number
 }
 
 export type PostDetail = TPost & {

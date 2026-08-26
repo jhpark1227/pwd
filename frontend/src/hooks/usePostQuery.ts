@@ -11,6 +11,7 @@ type PostDetailApiResponse = {
   publishedDate: string
   category: { notionOptionId: string; name: string; color: string } | null
   tags: { notionOptionId: string; name: string; color: string }[]
+  viewCount: number
 }
 
 const usePostQuery = (): PostDetail | null => {
@@ -33,6 +34,7 @@ const usePostQuery = (): PostDetail | null => {
         type: ['Post'],
         status: ['Public'],
         fullWidth: false,
+        viewCount: res.viewCount,
         recordMap: res.content,
       })
     })

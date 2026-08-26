@@ -1,5 +1,6 @@
 import { CONFIG } from 'src/config'
 import Tag from 'src/components/Tag'
+import ViewCount from 'src/components/ViewCount'
 import type { TPost } from 'src/types'
 import { formatDate } from 'src/libs/utils'
 import React from 'react'
@@ -37,6 +38,12 @@ const PostHeader: React.FC<Props> = ({ data }) => {
                 CONFIG.lang
               )}
             </div>
+            {data.viewCount !== undefined && (
+              <>
+                <div className="hr" />
+                <ViewCount count={data.viewCount} />
+              </>
+            )}
           </div>
           <div className="mid">
             {data.tags && (
@@ -101,13 +108,6 @@ const StyledWrapper = styled.div`
         background-color: ${({ theme }) => theme.colors.gray10};
       }
 
-      .date {
-        margin-right: 0.5rem;
-
-        @media (min-width: 768px) {
-          margin-left: 0;
-        }
-      }
     }
 
     > .mid {
