@@ -2,12 +2,15 @@ import styled from 'styled-components'
 import { useSearchParams } from 'react-router-dom'
 import React from 'react'
 import { Emoji } from 'src/components/Emoji'
-import { useTagsQuery } from 'src/hooks/useTagsQuery'
+import type { TagItem } from 'src/hooks/useTagsQuery'
 
-const TagList: React.FC = () => {
+type Props = {
+  tags: TagItem[]
+}
+
+const TagList: React.FC<Props> = ({ tags }) => {
   const [searchParams, setSearchParams] = useSearchParams()
   const currentTagId = searchParams.get('tag') ?? ''
-  const { data } = useTagsQuery()
 
   const handleClickTag = (tagId: string) => {
     setSearchParams((prev) => {
@@ -28,7 +31,7 @@ const TagList: React.FC = () => {
         <Emoji>🏷️</Emoji> Tags
       </div>
       <div className="list">
-        {data.map((tag) => (
+        {tags.map((tag) => (
           <a
             key={tag.tagId}
             data-active={tag.tagId === currentTagId}

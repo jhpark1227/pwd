@@ -4,13 +4,13 @@ import Footer from './PostFooter'
 import Category from 'src/components/Category'
 import styled from 'styled-components'
 import NotionRenderer from '../components/NotionRenderer'
-import usePostQuery from 'src/hooks/usePostQuery'
+import type { PostDetail as PostDetailType } from 'src/types'
 
-const PostDetail: React.FC = () => {
-  const data = usePostQuery()
+type Props = {
+  data: PostDetailType
+}
 
-  if (!data) return null
-
+const PostDetail: React.FC<Props> = ({ data }) => {
   const category = (data.category && data.category?.[0]) || undefined
 
   return (
