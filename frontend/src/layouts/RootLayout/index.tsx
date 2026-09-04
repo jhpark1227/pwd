@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import Header from './Header'
 import styled from 'styled-components'
+import Chatbot from 'src/components/Chatbot'
 import Prism from 'prismjs/prism'
 import 'prismjs/components/prism-markup-templating.js'
 import 'prismjs/components/prism-markup.js'
@@ -48,6 +49,7 @@ const RootLayout = ({ children }: Props) => {
     <StyledApp>
       <Header fullWidth={false} />
       <StyledMain>{children}</StyledMain>
+      <Chatbot />
     </StyledApp>
   )
 }

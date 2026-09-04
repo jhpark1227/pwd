@@ -1,5 +1,6 @@
 import 'styled-components'
 import type { SchemeType } from './index'
+import type { ChatbotColors } from 'src/styles/chatbot'
 
 type RadixColorScale = {
   gray1: string; gray2: string; gray3: string; gray4: string; gray5: string;
@@ -23,6 +24,7 @@ declare module 'styled-components' {
   export interface DefaultTheme {
     scheme: SchemeType
     colors: RadixColorScale
+    chatbot: ChatbotColors
     variables: {
       breakpoint: number
       headerHeight: number
@@ -37,6 +39,7 @@ declare module 'styled-components' {
       header: number
       hoverCard: number
       dialogHoverCard: number
+      chatbot: number
     }
   }
 }
