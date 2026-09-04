@@ -4,4 +4,5 @@ export const zIndexes = {
   header: 30,
   hoverCard: 28,
   dialogHoverCard: 34,
+  chatbot: 38,
 }
