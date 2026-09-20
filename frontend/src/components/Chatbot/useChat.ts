@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchChatAnswer } from 'src/libs/api/chat'
+import {
+  clearConversationId,
+  getConversationId,
+  setConversationId,
+} from 'src/libs/chatSession'
 import type { ChatMessage } from './types'
 
 export const formatTime = (date: Date) => {
@@ -45,8 +50,9 @@ export const useChat = () => {
     const controller = new AbortController()
     controllerRef.current = controller
 
-    fetchChatAnswer(prompt, controller.signal)
-      .then((content) => {
+    fetchChatAnswer(prompt, getConversationId(), controller.signal)
+      .then(({ conversationId, content }) => {
+        if (conversationId) setConversationId(conversationId)
         setMessages((prev) => [
           ...prev,
           { id: nextId(), role: 'bot', text: content, time: formatTime(new Date()) },
@@ -76,6 +82,7 @@ export const useChat = () => {
 
   const reset = useCallback(() => {
     abort()
+    clearConversationId()
     setMessages([])
     setIsTyping(false)
   }, [abort])
