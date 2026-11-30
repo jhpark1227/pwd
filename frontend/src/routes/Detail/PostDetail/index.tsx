@@ -1,0 +1,55 @@
+import React from 'react'
+import PostHeader from './PostHeader'
+import Footer from './PostFooter'
+import Category from 'src/components/Category'
+import styled from 'styled-components'
+import NotionRenderer from '../components/NotionRenderer'
+import type { PostDetail as PostDetailType } from 'src/types'
+
+type Props = {
+  data: PostDetailType
+}
+
+const PostDetail: React.FC<Props> = ({ data }) => {
+  const category = (data.category && data.category?.[0]) || undefined
+
+  return (
+    <StyledWrapper>
+      <article>
+        {category && (
+          <div style={{ marginBottom: '0.5rem' }}>
+            <Category id={data.categoryId} readOnly={data.status?.[0] === 'PublicOnDetail'}>
+              {category}
+            </Category>
+          </div>
+        )}
+        {data.type[0] === 'Post' && <PostHeader data={data} />}
+        <div>
+          <NotionRenderer recordMap={data.recordMap} rootPageId={data.id} />
+        </div>
+        {data.type[0] === 'Post' && <Footer />}
+      </article>
+    </StyledWrapper>
+  )
+}
+
+export default PostDetail
+
+const StyledWrapper = styled.div`
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  border-radius: 1.5rem;
+  max-width: 64rem;
+  background-color: ${({ theme }) =>
+    theme.scheme === 'light' ? 'white' : '#191919'};
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  margin: 0 auto;
+
+  > article {
+    margin: 0 auto;
+    max-width: 50rem;
+  }
+`
