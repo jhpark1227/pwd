@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import Header from './Header'
+import Footer from './Footer'
 import styled from 'styled-components'
 import Chatbot from 'src/components/Chatbot'
 import Prism from 'prismjs/prism'
@@ -47,8 +48,9 @@ const RootLayout = ({ children }: Props) => {
 
   return (
     <StyledApp>
-      <Header fullWidth={false} />
+      <Header />
       <StyledMain>{children}</StyledMain>
+      <Footer />
       <Chatbot />
     </StyledApp>
   )
@@ -57,16 +59,14 @@ const RootLayout = ({ children }: Props) => {
 export default RootLayout
 
 const StyledApp = styled.div`
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  color: ${({ theme }) => theme.colors.gray12};
-  background-color: ${({ theme }) => theme.colors.gray2};
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  color-scheme: ${({ theme }) => theme.scheme};
+  color: ${({ theme }) => theme.colors.ink};
+  background-color: ${({ theme }) => theme.colors.white};
+  font-family: ${({ theme }) => theme.fontFamily};
 `
 
 const StyledMain = styled.main`
-  margin: 0 auto;
-  width: 100%;
-  max-width: 1120px;
-  padding: 0 1rem;
+  flex: 1;
 `

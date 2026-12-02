@@ -1,3 +1,4 @@
 import { variables } from './variables'
 
-export const respondMobile = `@media (max-width: ${variables.breakpoint}px)`
+export const respondTablet = `@media (max-width: ${variables.tabletMax}px)`
+export const respondMobile = `@media (max-width: ${variables.mobileMax}px)`

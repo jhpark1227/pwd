@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@radix-ui/colors": "^1.0.1",
     "katex": "^0.17.0",
     "notion-types": "^7.10.0",
     "prismjs": "^1.30.0",

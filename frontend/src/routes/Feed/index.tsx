@@ -1,146 +1,188 @@
-import { useState } from 'react'
-import SearchInput from './SearchInput'
-import { FeedHeader } from './FeedHeader'
-import Footer from './Footer'
 import styled from 'styled-components'
-import TagList from './TagList'
-import MobileProfileCard from './MobileProfileCard'
-import ProfileCard from './ProfileCard'
-import ServiceCard from './ServiceCard'
-import ContactCard from './ContactCard'
-import PostList from './PostList'
-import PinnedPosts from './PostList/PinnedPosts'
+import Container from 'src/components/Container'
+import { useCategoriesQuery } from 'src/hooks/useCategoriesQuery'
 import { useTagsQuery } from 'src/hooks/useTagsQuery'
+import { respondMobile, respondTablet } from 'src/styles'
+import CategoryFilter from './CategoryFilter'
+import CategoryTabs from './CategoryTabs'
+import PostList from './PostList'
+import TagFilter from './TagFilter'
+import useFeedParams from './useFeedParams'
 
-const HEADER_HEIGHT = 73
-
-const Feed: React.FC = () => {
-  const [q, setQ] = useState('')
-  // TagList renders twice (desktop sidebar / mobile row) with only CSS hiding
-  // one of them, so the tags are fetched here once and shared by both.
+const Feed = () => {
+  const { data: categories } = useCategoriesQuery()
   const { data: tags } = useTagsQuery()
+  const { categoryId, tagId, selectCategory, toggleTag, resetFilters } = useFeedParams()
 
   return (
-    <StyledWrapper>
-      <div className="lt">
-        <div className="inner">
-          <TagList tags={tags} />
+    <StyledFeed>
+      <Container>
+        <header className="hero">
+          <h1 className="title">Blog</h1>
+          <p className="subtitle">개발하며 배운 것들과 문제 해결 과정을 기록합니다.</p>
+        </header>
+
+        {/* 태블릿·모바일: 카테고리 탭 + 태그 칩 한 줄 */}
+        <div className="compactFilters">
+          <CategoryTabs
+            categories={categories}
+            selectedId={categoryId}
+            onSelect={selectCategory}
+          />
+          <TagFilter tags={tags} selectedId={tagId} onToggle={toggleTag} layout="scroll" />
         </div>
-      </div>
-      <div className="mid">
-        <MobileProfileCard />
-        <PinnedPosts q={q} />
-        <div id="feed-search-anchor" />
-        <SearchInput value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="tags">
-          <TagList tags={tags} />
-        </div>
-        <FeedHeader />
-        <PostList />
-        <div className="footer">
-          <Footer />
-        </div>
-      </div>
-      <div className="rt">
-        <div className="inner">
-          <ProfileCard />
-          <ServiceCard />
-          <ContactCard />
-          <div className="footer">
-            <Footer />
+
+        <div className="body">
+          {/* 데스크톱: 왼쪽 필터 */}
+          <aside className="sidebar" aria-label="글 필터">
+            <CategoryFilter
+              categories={categories}
+              selectedId={categoryId}
+              onSelect={selectCategory}
+              onReset={resetFilters}
+            />
+            <hr className="divider" />
+            <section className="tagSection">
+              <h2 className="label">태그</h2>
+              <TagFilter tags={tags} selectedId={tagId} onToggle={toggleTag} layout="wrap" />
+            </section>
+          </aside>
+
+          <div className="list">
+            <PostList />
           </div>
         </div>
-      </div>
-    </StyledWrapper>
+      </Container>
+    </StyledFeed>
   )
 }
 
 export default Feed
 
-const StyledWrapper = styled.div`
-  display: block;
-  padding: 0.5rem 0;
+const StyledFeed = styled.div`
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 48px 0 40px;
 
-  @media (min-width: 1024px) {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
-    height: calc(100vh - ${HEADER_HEIGHT}px);
-    overflow: hidden;
-    padding: 0;
+    .title {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: ${({ theme }) => theme.colors.ink};
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+      color: ${({ theme }) => theme.colors.body};
+    }
   }
 
-  > .lt {
+  .compactFilters {
     display: none;
+  }
 
-    @media (min-width: 1024px) {
-      display: block;
-      grid-column: span 2 / span 2;
-      overflow-y: auto;
-      padding: 2rem 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+  .body {
+    display: flex;
+    align-items: flex-start;
+    gap: 56px;
+    padding-bottom: 135px;
+  }
 
-      &::-webkit-scrollbar {
-        display: none;
-      }
+  .sidebar {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 32px;
+    width: 240px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    border: none;
+    background-color: ${({ theme }) => theme.colors.line};
+  }
+
+  .tagSection {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .label {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: ${({ theme }) => theme.colors.ink};
     }
   }
 
-  > .mid {
-    grid-column: span 12 / span 12;
+  .list {
+    flex: 1;
+    min-width: 0;
+  }
 
-    @media (min-width: 1024px) {
-      grid-column: span 7 / span 7;
-      overflow-y: auto;
-      padding: 2rem 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+  ${respondTablet} {
+    .hero {
+      gap: 10px;
+      padding: 40px 0 28px;
 
-      &::-webkit-scrollbar {
-        display: none;
+      .title {
+        font-size: 36px;
+      }
+
+      .subtitle {
+        font-size: 17px;
       }
     }
 
-    > .tags {
+    .compactFilters {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 12px;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    .body {
       display: block;
-
-      @media (min-width: 1024px) {
-        display: none;
-      }
-    }
-
-    > .footer {
-      padding-bottom: 2rem;
-
-      @media (min-width: 1024px) {
-        display: none;
-      }
+      padding-top: 8px;
+      padding-bottom: 100px;
     }
   }
 
-  > .rt {
-    display: none;
+  ${respondMobile} {
+    .hero {
+      gap: 8px;
+      padding: 24px 0 20px;
 
-    @media (min-width: 1024px) {
-      display: block;
-      grid-column: span 3 / span 3;
-      overflow-y: auto;
-      padding: 2rem 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      .title {
+        font-size: 32px;
+      }
 
-      &::-webkit-scrollbar {
-        display: none;
+      .subtitle {
+        font-size: 14px;
+        line-height: 1.5;
       }
     }
 
-    > .inner {
-      height: 100%;
+    .compactFilters {
+      gap: 12px;
+      padding-bottom: 16px;
     }
 
-    .footer {
-      padding-top: 1rem;
+    .body {
+      padding-top: 0;
+      padding-bottom: 32px;
     }
   }
 `

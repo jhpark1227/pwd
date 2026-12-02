@@ -1,34 +1,17 @@
-import useMermaidEffect from './hooks/useMermaidEffect'
-import PostDetail from './PostDetail'
-import PageDetail from './PageDetail'
-import styled from 'styled-components'
 import usePostQuery from 'src/hooks/usePostQuery'
+import NotFound from 'src/routes/NotFound'
+import PageDetail from './PageDetail'
+import PostDetail from './PostDetail'
+import useMermaidEffect from './hooks/useMermaidEffect'
 
-const Detail: React.FC = () => {
-  const data = usePostQuery()
+const Detail = () => {
+  const { data, isError } = usePostQuery()
   useMermaidEffect()
 
+  if (isError) return <NotFound />
   if (!data) return null
 
-  return (
-    <StyledWrapper data-type={data.type[0]}>
-      {data.type[0] === 'Page' && <PageDetail data={data} />}
-      {data.type[0] !== 'Page' && <PostDetail data={data} />}
-    </StyledWrapper>
-  )
+  return data.type[0] === 'Page' ? <PageDetail data={data} /> : <PostDetail data={data} />
 }
 
 export default Detail
-
-const StyledWrapper = styled.div`
-  padding: 2rem 0;
-
-  &[data-type='Paper'] {
-    padding: 40px 0;
-  }
-
-  code[class*='language-mermaid'],
-  pre[class*='language-mermaid'] {
-    background-color: ${({ theme }) => theme.colors.gray5};
-  }
-`

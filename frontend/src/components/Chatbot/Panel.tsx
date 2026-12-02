@@ -1,28 +1,20 @@
 import { useEffect } from 'react'
 import styled from 'styled-components'
+import { CloseIcon, SparkIcon } from 'src/components/icons'
 import Composer from './Composer'
 import MessageList from './MessageList'
-import Welcome from './Welcome'
-import { ChevronDownIcon, CloseIcon } from './icons'
+import Suggestions from './Suggestions'
 import type { ChatMessage } from './types'
 
 type Props = {
   messages: ChatMessage[]
   isTyping: boolean
   onSend: (text: string) => void
-  onCollapse: () => void
+  /** 패널만 닫는다. 대화 내용은 유지된다. */
   onClose: () => void
 }
 
-const Panel = ({
-  messages,
-  isTyping,
-  onSend,
-  onCollapse,
-  onClose,
-}: Props) => {
-  const hasMessages = messages.length > 0
-
+const Panel = ({ messages, isTyping, onSend, onClose }: Props) => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
@@ -32,48 +24,31 @@ const Panel = ({
   }, [onClose])
 
   return (
-    <StyledPanel role="dialog" aria-modal="false" aria-label="AI 챗봇">
+    <StyledPanel role="dialog" aria-modal="false" aria-label="pwd 도우미">
       <header className="header">
         <div className="identity">
-          <strong className="title">AI 챗봇</strong>
-          <span className="status">
-            <span className="dot" />
-            온라인
+          <span className="avatar" aria-hidden="true">
+            <SparkIcon className="avatarIcon" />
           </span>
+          <div className="texts">
+            <strong className="name">pwd 도우미</strong>
+            <span className="sub">무엇이든 물어보세요</span>
+          </div>
         </div>
-        <div className="actions">
-          <button
-            type="button"
-            className="action"
-            onClick={onCollapse}
-            aria-label="챗봇 접기"
-          >
-            <ChevronDownIcon className="icon" />
-          </button>
-          <button
-            type="button"
-            className="action"
-            onClick={onClose}
-            aria-label="챗봇 닫기"
-          >
-            <CloseIcon className="icon" />
-          </button>
-        </div>
+        <button type="button" className="close" onClick={onClose} aria-label="챗봇 닫기">
+          <CloseIcon className="closeIcon" />
+        </button>
       </header>
 
-      {hasMessages ? (
-        <MessageList messages={messages} isTyping={isTyping} />
-      ) : (
-        <div className="welcomeArea">
-          <Welcome />
-        </div>
-      )}
+      <div className="body">
+        {messages.length > 0 ? (
+          <MessageList messages={messages} isTyping={isTyping} />
+        ) : (
+          <Suggestions onSelect={onSend} />
+        )}
+      </div>
 
-      <Composer
-        onSend={onSend}
-        variant={hasMessages ? 'chat' : 'welcome'}
-        disabled={isTyping}
-      />
+      <Composer onSend={onSend} disabled={isTyping} />
     </StyledPanel>
   )
 }
@@ -83,95 +58,102 @@ export default Panel
 const StyledPanel = styled.div`
   display: flex;
   flex-direction: column;
-  width: 336px;
-  height: 600px;
-  max-height: calc(100vh - 140px);
-  border-radius: 16px;
+  width: 380px;
+  height: 640px;
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
+  border-radius: 24px;
   overflow: hidden;
-  background-color: ${({ theme }) => theme.chatbot.background};
-  box-shadow: ${({ theme }) => theme.chatbot.panelShadow};
+  background-color: ${({ theme }) => theme.colors.white};
+  box-shadow: ${({ theme }) => theme.shadows.popover};
 
-  > .header {
+  .header {
     display: flex;
     flex: none;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    padding: 16px 16px 18px;
-    background-color: ${({ theme }) => theme.chatbot.headerBg};
-    color: ${({ theme }) => theme.chatbot.onPrimary};
-
-    > .identity {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-
-      > .title {
-        font-size: 15px;
-        font-weight: 700;
-        line-height: 1.2;
-      }
-
-      > .status {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 11.5px;
-        opacity: 0.92;
-
-        > .dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background-color: ${({ theme }) => theme.chatbot.online};
-        }
-      }
-    }
-
-    > .actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-
-      > .action {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        padding: 0;
-        border: none;
-        border-radius: 6px;
-        background: transparent;
-        color: inherit;
-        cursor: pointer;
-        transition: background-color 0.15s ease;
-
-        > .icon {
-          width: 21px;
-          height: 21px;
-        }
-
-        &:hover {
-          background-color: rgba(255, 255, 255, 0.16);
-        }
-
-        &:focus-visible {
-          outline: 2px solid ${({ theme }) => theme.chatbot.onPrimary};
-          outline-offset: -2px;
-        }
-      }
-    }
+    padding: 20px 16px 16px 24px;
   }
 
-  > .welcomeArea {
+  .identity {
     display: flex;
-    flex: 1;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 0;
-    overflow-y: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: ${({ theme }) => theme.colors.blueBg};
+    color: ${({ theme }) => theme.colors.blue};
+
+    .avatarIcon {
+      width: 24px;
+      height: 24px;
+    }
   }
 
+  .texts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .name {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: ${({ theme }) => theme.colors.ink};
+  }
+
+  .sub {
+    font-size: 13px;
+    line-height: 1.2;
+    color: ${({ theme }) => theme.colors.sub};
+  }
+
+  .close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: ${({ theme }) => theme.colors.faint};
+    cursor: pointer;
+
+    .closeIcon {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover {
+      background-color: ${({ theme }) => theme.colors.chip};
+      color: ${({ theme }) => theme.colors.body};
+    }
+
+    &:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.colors.blue};
+      outline-offset: 2px;
+    }
+  }
+
+  .body {
+    flex: 1;
+    min-height: 0;
+    padding: 8px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* 모바일은 시안이 없어 전체 화면으로 연다. */
   @media (max-width: 480px) {
     width: 100vw;
     height: 100vh;

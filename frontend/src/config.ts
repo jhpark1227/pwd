@@ -13,9 +13,8 @@ export const CONFIG = {
   },
   projects: [] as { name: string; href: string }[],
   blog: {
-    title: "Junhyeok's Blog",
+    title: '$ pwd',
     description: 'welcome to blog!',
-    scheme: 'light' as const,
   },
   link: 'https://blog.example.com',
   since: 2024,

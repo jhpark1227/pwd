@@ -1,141 +1,89 @@
-import { CONFIG } from 'src/config'
-import Tag from 'src/components/Tag'
-import ViewCount from 'src/components/ViewCount'
-import type { TPost } from 'src/types'
-import { formatDate } from 'src/libs/utils'
-import React from 'react'
 import styled from 'styled-components'
+import Category from 'src/components/Category'
+import ViewCount from 'src/components/ViewCount'
+import { formatDate } from 'src/libs/utils'
+import { respondMobile, respondTablet } from 'src/styles'
+import type { TPost } from 'src/types'
 
 type Props = {
   data: TPost
 }
 
-const PostHeader: React.FC<Props> = ({ data }) => {
+/** 카테고리 칩 → 제목 → 날짜 · 조회 수. 작성자·태그는 보여 주지 않는다. */
+const PostHeader = ({ data }: Props) => {
+  const category = data.category?.[0]
+
   return (
-    <StyledWrapper>
-      <h1 className="title">{data.title}</h1>
-      {data.type[0] !== 'Paper' && (
-        <nav>
-          <div className="top">
-            {data.author && data.author[0] && data.author[0].name && (
-              <>
-                <div className="author">
-                  <img
-                    className="avatar"
-                    src={data.author[0].profile_photo || CONFIG.profile.image}
-                    alt="profile_photo"
-                    width={24}
-                    height={24}
-                  />
-                  <div>{data.author[0].name}</div>
-                </div>
-                <div className="hr" />
-              </>
-            )}
-            <div className="date">
-              {formatDate(
-                data?.date?.start_date || data.createdTime,
-                CONFIG.lang
-              )}
-            </div>
-            {data.viewCount !== undefined && (
-              <>
-                <div className="hr" />
-                <ViewCount count={data.viewCount} />
-              </>
-            )}
-          </div>
-          <div className="mid">
-            {data.tags && (
-              <div className="tags">
-                {data.tags.map((tag: string, i: number) => (
-                  <Tag key={tag} id={data.tagIds?.[i]}>{tag}</Tag>
-                ))}
-              </div>
-            )}
-          </div>
-          {data.thumbnail && (
-            <div className="thumbnail">
-              <img
-                src={data.thumbnail}
-                style={{ objectFit: 'cover', position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-                alt={data.title}
-              />
-            </div>
-          )}
-        </nav>
+    <StyledHeader>
+      {category && (
+        <Category
+          id={data.categoryId}
+          color={data.categoryColor}
+          readOnly={data.status?.[0] === 'PublicOnDetail'}
+        >
+          {category}
+        </Category>
       )}
-    </StyledWrapper>
+      <h1 className="title">{data.title}</h1>
+      <div className="meta">
+        <time dateTime={data.date.start_date}>
+          {formatDate(data.date.start_date || data.createdTime)}
+        </time>
+        {data.viewCount !== undefined && (
+          <>
+            <span className="sep" aria-hidden="true" />
+            <ViewCount count={data.viewCount} />
+          </>
+        )}
+      </div>
+    </StyledHeader>
   )
 }
 
 export default PostHeader
 
-const StyledWrapper = styled.div`
+const StyledHeader = styled.header`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+
   .title {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
-    font-weight: 700;
     margin: 0;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: ${({ theme }) => theme.colors.ink};
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
-  nav {
-    margin-top: 1.5rem;
-    color: ${({ theme }) => theme.colors.gray11};
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.2;
+    color: ${({ theme }) => theme.colors.sub};
 
-    > .top {
-      display: flex;
-      margin-bottom: 0.75rem;
-      gap: 0.75rem;
-      align-items: center;
-
-      .author {
-        display: flex;
-        gap: 0.5rem;
-        align-items: center;
-
-        .avatar {
-          border-radius: 50%;
-          display: block;
-        }
-      }
-
-      .hr {
-        margin-top: 0.25rem;
-        margin-bottom: 0.25rem;
-        align-self: stretch;
-        width: 1px;
-        background-color: ${({ theme }) => theme.colors.gray10};
-      }
-
+    .sep {
+      width: 1px;
+      height: 12px;
+      background-color: ${({ theme }) => theme.colors.line};
     }
+  }
 
-    > .mid {
-      display: flex;
-      margin-bottom: 1rem;
-      align-items: center;
-
-      .tags {
-        display: flex;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        gap: 0.5rem;
-        max-width: 100%;
-      }
+  ${respondTablet} {
+    .title {
+      font-size: 34px;
     }
+  }
 
-    .thumbnail {
-      overflow: hidden;
-      position: relative;
-      margin-bottom: 1.75rem;
-      border-radius: 1.5rem;
-      width: 100%;
-      background-color: ${({ theme }) => theme.colors.gray4};
-      padding-bottom: 66%;
+  ${respondMobile} {
+    gap: 14px;
 
-      @media (min-width: 1024px) {
-        padding-bottom: 50%;
-      }
+    .title {
+      font-size: 28px;
     }
   }
 `

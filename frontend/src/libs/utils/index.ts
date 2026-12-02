@@ -1,25 +1,7 @@
-import type { TPost } from 'src/types'
-
-export const formatDate = (date: string, lang = 'ko-KR') => {
-  return new Date(date).toLocaleDateString(lang, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
-export const getAllSelectItemsFromPosts = (
-  field: 'tags' | 'category',
-  posts: TPost[]
-): Record<string, number> => {
-  const result: Record<string, number> = {}
-  posts.forEach((post) => {
-    const items = post[field]
-    if (items) {
-      items.forEach((item) => {
-        result[item] = (result[item] || 0) + 1
-      })
-    }
-  })
-  return result
+/** 날짜를 시안 표기(2026.11.24)로 바꾼다. */
+export const formatDate = (date: string) => {
+  const d = new Date(date)
+  if (Number.isNaN(d.getTime())) return date
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
 }

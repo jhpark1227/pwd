@@ -1,47 +1,54 @@
-import { useNavigate } from 'react-router-dom'
-import React from 'react'
-import { getColorClassByName } from './getColorClassByName'
-import styled from 'styled-components'
-import { colors } from 'src/styles'
+import { Link } from 'react-router-dom'
+import styled, { css } from 'styled-components'
+import { getCategoryColor } from 'src/styles'
 
 type Props = {
   children: string
   id?: string
+  /** 글 응답의 Notion 색 이름 (예: blue) */
+  color?: string
+  /** true면 링크 없이 칩만 보여 준다 (글 행처럼 이미 링크 안에 있을 때). */
   readOnly?: boolean
 }
 
-const Category: React.FC<Props> = ({ readOnly = false, children, id }) => {
-  const navigate = useNavigate()
+const Category = ({ children, id, color, readOnly = false }: Props) => {
+  const { text, bg } = getCategoryColor(color)
+  const style = { color: text, backgroundColor: bg }
 
-  const handleClick = () => {
-    if (readOnly) return
-    navigate(`/?category=${id ?? children}`)
+  if (readOnly || !id) {
+    return <StyledSpan style={style}>{children}</StyledSpan>
   }
 
   return (
-    <StyledWrapper
-      onClick={handleClick}
-      style={{
-        backgroundColor: getColorClassByName(children),
-        cursor: readOnly ? 'default' : 'pointer',
-      }}
-    >
+    <StyledLink to={`/?category=${id}`} style={style}>
       {children}
-    </StyledWrapper>
+    </StyledLink>
   )
 }
 
 export default Category
 
-const StyledWrapper = styled.div`
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  border-radius: 9999px;
-  width: fit-content;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  opacity: 0.9;
-  color: ${colors.dark.gray1};
+const chip = css`
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.blue};
+    outline-offset: 2px;
+  }
+`
+
+const StyledSpan = styled.span`
+  ${chip}
+`
+
+const StyledLink = styled(Link)`
+  ${chip}
 `

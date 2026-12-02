@@ -2,7 +2,6 @@ import type { ExtendedRecordMap } from 'notion-types'
 
 export type TPostStatus = 'Private' | 'Public' | 'PublicOnDetail'
 export type TPostType = 'Post' | 'Paper' | 'Page'
-export type SchemeType = 'light' | 'dark'
 
 export type TPost = {
   id: string
@@ -13,6 +12,8 @@ export type TPost = {
   tagIds?: string[]
   category?: string[]
   categoryId?: string
+  /** 카테고리의 Notion 옵션 색 이름 (예: blue). 칩 색을 고를 때 쓴다. */
+  categoryColor?: string
   summary?: string
   author?: {
     id: string

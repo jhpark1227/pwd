@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import styled from 'styled-components'
-import { RobotIcon } from './icons'
 import type { ChatMessage } from './types'
 
 type Props = {
@@ -16,151 +15,72 @@ const MessageList = ({ messages, isTyping }: Props) => {
   }, [messages, isTyping])
 
   return (
-    <StyledWrapper>
-      <div className="log" role="log" aria-live="polite" aria-label="대화 내용">
-        {messages.map((message) =>
-          message.role === 'user' ? (
-            <div key={message.id} className="row user">
-              <span className="time">{message.time}</span>
-              <div className="bubble userBubble">{message.text}</div>
-            </div>
-          ) : (
-            <div key={message.id} className="row bot">
-              <div className="botLine">
-                <div className="botAvatar">
-                  <RobotIcon className="botAvatarIcon" />
-                </div>
-                <div
-                  className={`bubble botBubble${message.isError ? ' errorBubble' : ''}`}
-                >
-                  {message.text}
-                </div>
-              </div>
-              <span className="time">{message.time}</span>
-            </div>
-          )
-        )}
-
-        {isTyping && (
-          <div className="row bot">
-            <div className="botLine">
-              <div className="botAvatar">
-                <RobotIcon className="botAvatarIcon" />
-              </div>
-              <div className="bubble botBubble typing" aria-label="답변을 작성하는 중">
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div ref={bottomRef} />
-      </div>
-    </StyledWrapper>
+    <StyledLog role="log" aria-live="polite" aria-label="대화 내용">
+      {messages.map((message) => (
+        <div
+          key={message.id}
+          className={`bubble ${message.role}${message.isError ? ' error' : ''}`}
+        >
+          {message.text}
+        </div>
+      ))}
+      {isTyping && (
+        <div className="bubble bot typing" aria-label="답변을 기다리는 중이에요">
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
+      <div ref={bottomRef} />
+    </StyledLog>
   )
 }
 
 export default MessageList
 
-const StyledWrapper = styled.div`
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-
-  > .log {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 20px 16px;
-  }
-
-  .row {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-
-    &.user {
-      align-items: flex-end;
-    }
-
-    &.bot {
-      align-items: flex-start;
-    }
-  }
-
-  .time {
-    font-size: 11px;
-    color: ${({ theme }) => theme.chatbot.subText};
-  }
-
-  .row.user > .time {
-    align-self: center;
-  }
-
-  .row.bot > .time {
-    padding-left: 40px;
-  }
-
-  .botLine {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .botAvatar {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: ${({ theme }) => theme.chatbot.avatarBg};
-
-    > .botAvatarIcon {
-      width: 19px;
-      height: 19px;
-      color: ${({ theme }) => theme.chatbot.avatarIcon};
-    }
-  }
+const StyledLog = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
 
   .bubble {
-    max-width: 218px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    line-height: 1.65;
+    max-width: 260px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.5;
     white-space: pre-wrap;
     word-break: break-word;
   }
 
-  .userBubble {
-    background-color: ${({ theme }) => theme.chatbot.userBubbleBg};
-    color: ${({ theme }) => theme.chatbot.userBubbleText};
+  .bot {
+    align-self: flex-start;
+    background-color: ${({ theme }) => theme.colors.chip};
+    color: ${({ theme }) => theme.colors.ink};
   }
 
-  .botBubble {
-    background-color: ${({ theme }) => theme.chatbot.botBubbleBg};
-    color: ${({ theme }) => theme.chatbot.botBubbleText};
+  .user {
+    align-self: flex-end;
+    background-color: ${({ theme }) => theme.colors.blue};
+    color: ${({ theme }) => theme.colors.white};
   }
 
-  .errorBubble {
-    color: ${({ theme }) => theme.colors.red11};
+  .error {
+    color: ${({ theme }) => theme.colors.danger};
   }
 
   .typing {
     display: flex;
     align-items: center;
     gap: 5px;
+    height: 46px;
 
     > span {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: ${({ theme }) => theme.chatbot.subText};
+      background-color: ${({ theme }) => theme.colors.sub};
       animation: chatbot-typing 1.2s infinite ease-in-out;
 
       &:nth-child(2) {
